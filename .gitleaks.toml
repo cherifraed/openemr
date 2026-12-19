@@ -1,0 +1,7 @@
+title = "MediTrack Gitleaks Configuration"
+
+[allowlist]
+description = "Known OpenEMR authentication test fixture; not a production credential"
+paths = [
+  '''^tests/Tests/data/Unit/Common/Auth/Grant/openemr-rsa384-private\.key$'''
+]

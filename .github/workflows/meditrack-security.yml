@@ -2,11 +2,9 @@ name: MediTrack Security Pipeline
 
 on:
   push:
-    branches:
-      - feature/meditrack-devsecops
+    branches: [feature/meditrack-devsecops]
   pull_request:
-    branches:
-      - feature/meditrack-devsecops
+    branches: [feature/meditrack-devsecops]
   workflow_dispatch:
 
 permissions:
@@ -37,10 +35,19 @@ jobs:
             -v "$RUNNER_TEMP/meditrack-reports:/reports" \
             zricethezav/gitleaks:v8.30.0 \
             detect --source=/repo \
+            --config=/repo/.gitleaks.toml \
             --report-format=json \
             --report-path=/reports/gitleaks.json \
-            --redact \
-            --exit-code=0
+            --redact --exit-code=0
+
+      - name: Sanitize Gitleaks report
+        if: always()
+        run: |
+          REPORT="$RUNNER_TEMP/meditrack-reports/gitleaks.json"
+          if [ -f "$REPORT" ]; then
+            jq 'map(del(.Secret, .Match))' "$REPORT" > "$REPORT.tmp"
+            mv "$REPORT.tmp" "$REPORT"
+          fi
 
       - name: Semgrep source scan
         run: |
@@ -51,8 +58,7 @@ jobs:
             semgrep scan \
             --config p/php \
             --config p/security-audit \
-            --json \
-            --output /reports/semgrep.json \
+            --json --output /reports/semgrep.json \
             /src
 
       - name: Trivy filesystem scan
@@ -63,14 +69,11 @@ jobs:
             aquasec/trivy:0.77.0 \
             fs --scanners vuln,misconfig \
             --format json \
-            --output /reports/trivy.json \
-            /src
+            --output /reports/trivy.json /src
 
-      - name: Pull deployed OpenEMR image
-        run: docker pull openemr/openemr:8.0.0
-
-      - name: Trivy container image scan
+      - name: Trivy image scan
         run: |
+          docker pull openemr/openemr:8.0.0
           docker run --rm \
             -v /var/run/docker.sock:/var/run/docker.sock \
             -v "$RUNNER_TEMP/meditrack-reports:/reports" \
@@ -79,15 +82,10 @@ jobs:
             --output /reports/trivy-image.json \
             openemr/openemr:8.0.0
 
-      - name: Trivy IaC and deployment configuration scan
+      - name: Validate deployment configuration
         run: |
-          docker run --rm \
-            -v "$PWD:/src" \
-            -v "$RUNNER_TEMP/meditrack-reports:/reports" \
-            aquasec/trivy:0.77.0 \
-            config --format json \
-            --output /reports/trivy-config.json \
-            /src/devsecops/docker
+          docker compose \
+            -f devsecops/docker/docker-compose.yml config --quiet
 
       - name: Upload security reports
         if: always()

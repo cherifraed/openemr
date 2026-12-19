@@ -1,35 +1,36 @@
-=== Container runtime security verification ===
-2026-12-19T13:52:46+01:00
+=== NETWORK DEFINITIONS ===
+{
+  "backend": {
+    "name": "docker_backend",
+    "driver": "bridge",
+    "ipam": {},
+    "internal": true
+  },
+  "frontend": {
+    "name": "docker_frontend",
+    "driver": "bridge",
+    "ipam": {}
+  }
+}
 
-### meditrack-app
+=== RUNTIME SECURITY ===
+### openemr
+User=
 Privileged=false
-SecurityOpt=["no-new-privileges:true"]
-AppArmorProfile=docker-default
 ReadonlyRootfs=false
-NoNewPrivs:	1
-Seccomp:	2
-Seccomp_filters:	1
-
-### meditrack-db
+CapDrop=null
+SecurityOpt=["no-new-privileges:true"]
+Networks={"docker_backend":{"IPAMConfig":null,"Links":null,"Aliases":["meditrack-app","openemr"],"DriverOpts":null,"GwPriority":0,"NetworkID":"641d7de1b0c19c7d048b6599efe8157a406c89f4b3e1d7c48fbe0c6ed331c4d8","EndpointID":"b391040c4d2f9e3d75067d18b334475c8c9c0e732d4fdf78b3d182837075ab1c","Gateway":"","IPAddress":"172.19.0.3","MacAddress":"7a:a4:2a:d8:29:f5","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["meditrack-app","openemr","fa84cae519a8"]},"docker_frontend":{"IPAMConfig":null,"Links":null,"Aliases":["meditrack-app","openemr"],"DriverOpts":null,"GwPriority":0,"NetworkID":"def1c125bc26b1c15532e9879fccfa351f35e7d91cf068f5cfab8fd410ddbb14","EndpointID":"01918d993681253718439f00cd709e2fe8b1f6d217b77614bf20584eb5cc484a","Gateway":"172.20.0.1","IPAddress":"172.20.0.2","MacAddress":"ca:bc:42:9b:32:13","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["meditrack-app","openemr","fa84cae519a8"]}}
+Memory=2147483648
+NanoCPUs=2000000000
+PidsLimit=256
+### mysql
+User=
 Privileged=false
-SecurityOpt=["no-new-privileges:true"]
-AppArmorProfile=docker-default
 ReadonlyRootfs=false
-NoNewPrivs:	1
-Seccomp:	2
-Seccomp_filters:	1
-
-=== AppArmor enforcement ===
-242 profiles are loaded.
-163 profiles are in enforce mode.
-   docker-default
-   /usr/sbin/httpd (30811) docker-default
-   /usr/sbin/rotatelogs (30923) docker-default
-   /usr/sbin/rotatelogs (30926) docker-default
-   /usr/sbin/httpd (30937) docker-default
-   /usr/sbin/httpd (30940) docker-default
-   /usr/sbin/httpd (30953) docker-default
-   /usr/sbin/httpd (30959) docker-default
-   /usr/sbin/httpd (30961) docker-default
-   /usr/sbin/httpd (31476) docker-default
-   /usr/sbin/mariadbd (35500) docker-default
+CapDrop=null
+SecurityOpt=["no-new-privileges:true"]
+Networks={"docker_backend":{"IPAMConfig":null,"Links":null,"Aliases":["meditrack-db","mysql"],"DriverOpts":null,"GwPriority":0,"NetworkID":"641d7de1b0c19c7d048b6599efe8157a406c89f4b3e1d7c48fbe0c6ed331c4d8","EndpointID":"f7dcc030fd6247561ddbfbbe1647d20c5431ba62d75762c11e223a8fede88447","Gateway":"","IPAddress":"172.19.0.2","MacAddress":"f6:db:85:09:4e:ba","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["meditrack-db","mysql","f0f2357f9424"]}}
+Memory=1073741824
+NanoCPUs=2000000000
+PidsLimit=128

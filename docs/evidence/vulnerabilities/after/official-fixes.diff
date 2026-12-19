@@ -1,0 +1,64 @@
+diff --git a/custom/export_xml.php b/custom/export_xml.php
+index 7eb73f9d24..9b58946b7d 100644
+--- a/custom/export_xml.php
++++ b/custom/export_xml.php
+@@ -15,8 +15,14 @@
+  require_once("../interface/globals.php");
+  require_once("../library/patient.inc.php");
+ 
++ use OpenEMR\Common\Acl\AccessDeniedHelper;
++ use OpenEMR\Common\Acl\AclMain;
+  use OpenEMR\Core\Header;
+ 
++ if (!AclMain::aclCheckCore('patients', 'demo')) {
++     AccessDeniedHelper::denyWithTemplate("ACL check failed for patients/demo: Export Patient Demographics XML", xl("Export Patient Demographics XML"));
++ }
++
+  $out = "";
+  $indent = 0;
+ 
+diff --git a/portal/sign/lib/show-signature.php b/portal/sign/lib/show-signature.php
+index 0aa4d0cc6f..d283794250 100644
+--- a/portal/sign/lib/show-signature.php
++++ b/portal/sign/lib/show-signature.php
+@@ -21,6 +21,7 @@ $isPortal = $data['is_portal'];
+ $signer = '';
+ $ignoreAuth = false;
+ 
++use OpenEMR\Common\Acl\AccessDeniedHelper;
+ use OpenEMR\Common\Session\SessionUtil;
+ use OpenEMR\Common\Session\SessionWrapperFactory;
+ 
+@@ -35,6 +36,9 @@ if ($isPortal) {
+         // authorized by patient portal
+         $req_pid = $session->get('pid');
+         $ignoreAuth_onsite_portal = true;
++
++        // Portal users can only view their own signatures
++        $user = $req_pid;
+     } else {
+         SessionUtil::portalSessionCookieDestroy();
+         echo js_escape("error");
+@@ -43,15 +47,14 @@ if ($isPortal) {
+ }
+ require_once("../../../interface/globals.php");
+ 
+-if (!$isPortal) {
+-    $userManipulatedFlag = false;
+-    if ($user != $_SESSION['authUserID']) {
+-        $userManipulatedFlag = true;
++if ($isPortal) {
++    // Portal users can only view patient signatures, not admin signatures
++    if ($type === 'admin-signature') {
++        AccessDeniedHelper::deny('Portal user attempted to view admin signature');
+     }
+-
+-    if ($userManipulatedFlag) {
+-        echo js_escape("error");
+-        exit();
++} else {
++    if ($user != $_SESSION['authUserID']) {
++        AccessDeniedHelper::deny('User ID mismatch in show-signature');
+     }
+ }
+ 
