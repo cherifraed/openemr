@@ -1,0 +1,22 @@
+=== DATE ===
+2026-12-09T11:47:44+01:00
+=== GIT ===
+feature/meditrack-devsecops
+d7ddb2dcb11332944c1e193ae0ac32eabe439f7c
+v8_0_0_2
+=== OPENEMR VERSION ===
+$v_major = '8';
+$v_minor = '0';
+$v_patch = '0';
+$v_realpatch = '2';
+=== DOCKER ===
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+=== CONTAINERS ===
+NAME            IMAGE                   COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+meditrack-app   openemr/openemr:8.0.0   "./openemr.sh"           openemr   9 minutes ago    Up 5 minutes              0.0.0.0:8080->80/tcp, [::]:8080->80/tcp, 0.0.0.0:8443->443/tcp, [::]:8443->443/tcp
+meditrack-db    mariadb:11.8            "docker-entrypoint.s…"   mysql     40 minutes ago   Up 39 minutes (healthy)   3306/tcp
+=== APP IMAGE ===
+Image=openemr/openemr:8.0.0 User= ReadonlyRootfs=false
+=== DATABASE HEALTH ===
+healthy

@@ -1,0 +1,24 @@
+=== APP USER ===
+uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(disk),10(wheel),11(floppy),20(dialout),26(tape),27(video)
+=== APP PROCESSES ===
+PID   USER     TIME  COMMAND
+    1 root      0:00 /usr/sbin/httpd -D FOREGROUND
+   14 root      0:00 /usr/sbin/rotatelogs -e -n 5 /var/log/apache2/error.log 86400 >&2
+   15 root      0:00 /usr/sbin/rotatelogs -e -n 5 /var/log/apache2/access.log 86400
+   16 apache    0:00 /usr/sbin/httpd -D FOREGROUND
+   18 apache    0:10 /usr/sbin/httpd -D FOREGROUND
+   36 apache    0:00 /usr/sbin/httpd -D FOREGROUND
+   38 apache    0:00 /usr/sbin/httpd -D FOREGROUND
+   40 apache    0:01 /usr/sbin/httpd -D FOREGROUND
+   42 apache    0:00 /usr/sbin/httpd -D FOREGROUND
+   50 apache    0:01 /usr/sbin/httpd -D FOREGROUND
+   51 apache    0:05 /usr/sbin/httpd -D FOREGROUND
+   53 apache    0:02 /usr/sbin/httpd -D FOREGROUND
+   55 apache    0:00 /usr/sbin/httpd -D FOREGROUND
+   64 root      0:00 ps aux
+=== DATABASE USER ===
+uid=0(root) gid=0(root) groups=0(root)
+=== APP MOUNTS ===
+/etc/letsencrypt volume docker_meditrack-letsencrypt
+/etc/ssl volume docker_meditrack-ssl
+/var/www/localhost/htdocs/openemr/sites volume docker_meditrack-sites

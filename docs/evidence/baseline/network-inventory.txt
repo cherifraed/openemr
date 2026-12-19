@@ -1,0 +1,16 @@
+=== Listening ports ===
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:631       0.0.0.0:*    users:(("cupsd",pid=7606,fd=7))
+LISTEN 0      4096         0.0.0.0:8443      0.0.0.0:*    users:(("docker-proxy",pid=3556,fd=8))
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=637,fd=19))
+LISTEN 0      4096         0.0.0.0:8080      0.0.0.0:*    users:(("docker-proxy",pid=3541,fd=8))
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=637,fd=17))
+LISTEN 0      4096            [::]:8443         [::]:*    users:(("docker-proxy",pid=3563,fd=8))
+LISTEN 0      4096           [::1]:631          [::]:*    users:(("cupsd",pid=7606,fd=6))
+LISTEN 0      4096            [::]:8080         [::]:*    users:(("docker-proxy",pid=3547,fd=8))
+
+=== OpenEMR port mappings ===
+80/tcp -> 0.0.0.0:8080
+80/tcp -> [::]:8080
+443/tcp -> 0.0.0.0:8443
+443/tcp -> [::]:8443

@@ -1,0 +1,29 @@
+=== Network segmentation verification ===
+2026-12-19T13:37:13+01:00
+
+=== Network definitions ===
+Name=docker_frontend Internal=false Driver=bridge
+Name=docker_backend Internal=true Driver=bridge
+
+=== Container network attachments ===
+/meditrack-app docker_backend docker_frontend
+/meditrack-db docker_backend
+
+=== Published ports ===
+80/tcp -> 127.0.0.1:8080
+443/tcp -> 127.0.0.1:8443
+
+=== Application HTTP response ===
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 12:37:14 GMT
+Server: Apache
+Location: interface/login/login.php?site=default
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+X-XSS-Protection: 1; mode=block
+Content-Type: text/html; charset=UTF-8
+
+
+=== Database health ===
+
+=== Application database connectivity ===
+Database connection successful

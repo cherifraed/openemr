@@ -1,0 +1,23 @@
+=== APPLICATION PROCESS USERS ===
+PID   USER     COMMAND
+    1 root     httpd
+   14 root     rotatelogs
+   15 root     rotatelogs
+   16 apache   httpd
+   18 apache   httpd
+   36 apache   httpd
+   38 apache   httpd
+   40 apache   httpd
+   42 apache   httpd
+   50 apache   httpd
+   51 apache   httpd
+   53 apache   httpd
+   55 apache   httpd
+   70 root     ps
+=== DATABASE PROCESS USERS ===
+    PID USER     COMMAND
+   3158 root     ps
+=== APPLICATION SECURITY SETTINGS ===
+Privileged=false ReadonlyRootfs=false CapAdd=null CapDrop=null
+=== DATABASE SECURITY SETTINGS ===
+Privileged=false ReadonlyRootfs=false CapAdd=null CapDrop=null

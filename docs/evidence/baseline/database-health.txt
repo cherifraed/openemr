@@ -1,0 +1,6 @@
+=== Database health ===
+mariadb-admin: connect to server at 'localhost' failed
+error: 'Access denied for user 'root'@'localhost' (using password: NO)'
+
+=== Database version ===
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)

@@ -1,0 +1,7 @@
+HTTP/1.1 302 Found
+Date: Wed, 09 Dec 2026 10:47:58 GMT
+Server: Apache
+Location: interface/login/login.php?site=default
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+X-XSS-Protection: 1; mode=block
+Content-Type: text/html; charset=UTF-8

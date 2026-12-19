@@ -1,0 +1,35 @@
+=== Container runtime security verification ===
+2026-12-19T13:52:46+01:00
+
+### meditrack-app
+Privileged=false
+SecurityOpt=["no-new-privileges:true"]
+AppArmorProfile=docker-default
+ReadonlyRootfs=false
+NoNewPrivs:	1
+Seccomp:	2
+Seccomp_filters:	1
+
+### meditrack-db
+Privileged=false
+SecurityOpt=["no-new-privileges:true"]
+AppArmorProfile=docker-default
+ReadonlyRootfs=false
+NoNewPrivs:	1
+Seccomp:	2
+Seccomp_filters:	1
+
+=== AppArmor enforcement ===
+242 profiles are loaded.
+163 profiles are in enforce mode.
+   docker-default
+   /usr/sbin/httpd (30811) docker-default
+   /usr/sbin/rotatelogs (30923) docker-default
+   /usr/sbin/rotatelogs (30926) docker-default
+   /usr/sbin/httpd (30937) docker-default
+   /usr/sbin/httpd (30940) docker-default
+   /usr/sbin/httpd (30953) docker-default
+   /usr/sbin/httpd (30959) docker-default
+   /usr/sbin/httpd (30961) docker-default
+   /usr/sbin/httpd (31476) docker-default
+   /usr/sbin/mariadbd (35500) docker-default

@@ -1,0 +1,23 @@
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+Client Version: v1.37.3
+Kustomize Version: v5.8.1
+kind v0.33.0 go1.26.7 linux/amd64
+Version: 0.77.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-09 07:28:19.76672458 +0000 UTC
+  NextUpdate: 2026-12-10 07:28:19.76672439 +0000 UTC
+  DownloadedAt: 2026-12-09 10:59:38.851894744 +0000 UTC
+Java DB:
+  Version: 1
+  UpdatedAt: 2026-12-09 01:01:21.295641836 +0000 UTC
+  NextUpdate: 2026-12-12 01:01:21.295641175 +0000 UTC
+  DownloadedAt: 2026-12-09 11:22:18.497249056 +0000 UTC
+Check Bundle:
+  Digest: sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058
+  DownloadedAt: 2026-12-09 10:59:41.112470284 +0000 UTC
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+1.188.0
+8.30.1

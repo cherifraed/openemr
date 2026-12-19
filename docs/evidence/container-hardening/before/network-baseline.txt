@@ -1,0 +1,72 @@
+=== Current containers ===
+CONTAINER ID   IMAGE                   COMMAND                  CREATED         STATUS                   PORTS                                             NAMES
+5640657a66ae   openemr/openemr:8.0.0   "./openemr.sh"           3 minutes ago   Up 3 minutes             127.0.0.1:8080->80/tcp, 127.0.0.1:8443->443/tcp   meditrack-app
+35393f40da3c   mariadb:11.8            "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes (healthy)   3306/tcp                                          meditrack-db
+=== Current network configuration ===
+[
+    {
+        "Name": "docker_meditrack",
+        "Id": "a6379c94565c514f2415876bef1298e2965a41d7972566509cb3eb54835c4d03",
+        "Created": "2026-12-09T11:07:44.856911029+01:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "c3d8828ade684672ca03b1a5d925e777d2ef26db2bd090f1af044eb27c3f3e08",
+            "com.docker.compose.network": "meditrack",
+            "com.docker.compose.project": "docker",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "35393f40da3cbbc9e5f25a7fb2ac8a91a4d8cbcb73dacb8074f29b0de0932b48": {
+                "Name": "meditrack-db",
+                "EndpointID": "408088843dcd75dad52ab3653c4a9bec674d02263393262a6ba3fe34641e7b03",
+                "MacAddress": "de:32:86:a5:b0:91",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "5640657a66ae974a28f8d5843d3968103f3ed546134310e6a093c012d46bc21c": {
+                "Name": "meditrack-app",
+                "EndpointID": "aacdb458b2633a0227d146886127ca5e4763dc0dc863fde7bc8e92978c545886",
+                "MacAddress": "96:f4:2f:b8:80:22",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
+=== Container network attachments ===
+/meditrack-app {"docker_meditrack":{"IPAMConfig":null,"Links":null,"Aliases":["meditrack-app","openemr"],"DriverOpts":null,"GwPriority":0,"NetworkID":"a6379c94565c514f2415876bef1298e2965a41d7972566509cb3eb54835c4d03","EndpointID":"aacdb458b2633a0227d146886127ca5e4763dc0dc863fde7bc8e92978c545886","Gateway":"172.18.0.1","IPAddress":"172.18.0.3","MacAddress":"96:f4:2f:b8:80:22","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["meditrack-app","openemr","5640657a66ae"]}}
+/meditrack-db {"docker_meditrack":{"IPAMConfig":null,"Links":null,"Aliases":["meditrack-db","mysql"],"DriverOpts":null,"GwPriority":0,"NetworkID":"a6379c94565c514f2415876bef1298e2965a41d7972566509cb3eb54835c4d03","EndpointID":"408088843dcd75dad52ab3653c4a9bec674d02263393262a6ba3fe34641e7b03","Gateway":"172.18.0.1","IPAddress":"172.18.0.2","MacAddress":"de:32:86:a5:b0:91","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["meditrack-db","mysql","35393f40da3c"]}}
+=== Published ports ===
+80/tcp -> 127.0.0.1:8080
+443/tcp -> 127.0.0.1:8443

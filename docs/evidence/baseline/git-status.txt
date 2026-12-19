@@ -1,0 +1,149 @@
+=== Git branch ===
+feature/meditrack-devsecops
+
+=== Latest commit ===
+d7ddb2dcb1 chore: bump $v_realpatch to 2 for patch release
+
+=== Working tree ===
+ M .gitignore
+ M "Documentation/IPPF_Guides/Process 1-0-0 Summary Guide of Visit Cycle Processes Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 1-1-0 Creating a new OpenEMR record Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 1-1-1 Creating a non-duplicate new OpenEMR record Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 1-2-0 Finding an existing OpenEMR records Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 1-2-1 Advanced search for an existing OpenEMR record Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 1-3-0 Creating a new visit Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 1-4-0 Printing a Paper Tally Sheet Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 1-5-0 Completing an e-Tally Sheet Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 1-6-0 Completing Checkout - Closing visit cycle Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 1-7-0 EOD Procedures Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 2-0-0 Summary Guide of Updating Processes Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 2-1-0 Updating client profile Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 2-2-0 Updating clinic history data Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 2-3-0 Updating clinic form data Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 2-4-0 Updating clinic issues data Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 2-5-0 Updating clinic checks data Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 3-0-0 Summary Guide of Managing Appointments Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 3-1-0 Define Provider  Appt Schedules Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 3-2-0 Create new appointment Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 3-3-0 Completing Client Appointments Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 4-0-0 Summary Guide of Administrative Processes Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 4-1-0 Managing Pre-Payments Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 4-2-0 Managing Referrals Ver 4-1.pdf"
+ M "Documentation/IPPF_Guides/Process 4-3-0 Managing Services Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 4-4-0 Managing Inventory _Products_ Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 4-4-1 Creating a Service Package Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 4-4-2 Enhanced Inventory Lot Features Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 4-5-0 Diagnostic Laboratories & Orders Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 4-5-1 Laboratory Catalogue Configuration Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 4-5-2 Laboratory Orders and Results Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 5-0-0 Summary Guide of Integration with External Systems Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 5-1-0 Generating an export file in OpenEMR Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 5-2-0 Importing an OpenEMR file into eIMS Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 5-3-0 Generating aggregated reports in eIMS Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 6-0-0 Summary Guide of Customization Functions Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 6-1-0 Global Settings Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 6-5-0 Layouts Ver 4-0.pdf"
+ M "Documentation/IPPF_Guides/Process 9-0-0 Pentaho - XML Implementation Ver 4-1.pdf"
+ M "Documentation/IPPF_Guides/Process 9-1-0 Pentaho basic concepts - tools - definitions Ver 4-1.pdf"
+ M "Documentation/IPPF_Guides/Process Guidelines Outline -June 2010.pdf"
+ M bin/command-runner
+ M bin/console
+ M bin/generate-ehi-documentation.sh
+ M ccr/ccd/ccr_ccd.xsl
+ M ccr/ccd/lib/date.add.template.xsl
+ M ccr/ccd/lib/date.date-time.xsl
+ M ccr/ccd/lib/date.format-date.template.xsl
+ M ccr/ccd/lib/str.padding.template.xsl
+ M ccr/ccd/templates/actor.xsl
+ M ccr/ccd/templates/address.xsl
+ M ccr/ccd/templates/cdavocablookup.xsl
+ M ccr/ccd/templates/cdavocabmap.xml
+ M ccr/ccd/templates/code.xsl
+ M ccr/ccd/templates/datetime.xsl
+ M ccr/ccd/templates/defaultCSS.xsl
+ M ccr/ccd/templates/directions.xsl
+ M ccr/ccd/templates/footer.xsl
+ M ccr/ccd/templates/hl7oid.xml
+ M ccr/ccd/templates/hl7oidlookup.xsl
+ M ccr/ccd/templates/problemDescription.xsl
+ M ccr/createCCRActor.php
+ M ccr/uuid.php
+ M ci/convert-coverage
+ M ci/inferno/run.sh
+ M ci/parse_docker_dir.sh
+ M contrib/util/dupscore.cli.php
+ M contrib/util/emr_scan_load.plx
+ M contrib/util/language_translations/lang_dump.plx
+ M contrib/util/language_translations/lang_load.plx
+ M contrib/util/load_cpt_desc.plx
+ M contrib/util/load_doc_fees.plx
+ M contrib/util/load_fda_drugs.plx
+ M contrib/util/load_hcpcs_desc.plx
+ M contrib/util/load_icd_desc.plx
+ M contrib/util/restore
+ M docker/library/dockers/dev-php-fpm/data/docker-php-entrypoint
+ M docker/library/dockers/dev-php-fpm/data/docker-php-ext-configure
+ M docker/library/dockers/dev-php-fpm/data/docker-php-ext-enable
+ M docker/library/dockers/dev-php-fpm/data/docker-php-ext-install
+ M docker/library/dockers/dev-php-fpm/data/docker-php-source
+ M interface/batchcom/batch_navigation.php
+ M interface/batchcom/emailnotification.php
+ M interface/batchcom/settingsnotification.php
+ M interface/batchcom/smsnotification.php
+ M interface/forms/CAMOS/ajax_save.php
+ M interface/forms/CAMOS/hline.jpg
+ M interface/forms/CAMOS/info.txt
+ M interface/forms/CAMOS/new.php
+ M interface/forms/CAMOS/notegen.php
+ M interface/forms/CAMOS/print.php
+ M interface/forms/CAMOS/report.php
+ M interface/forms/CAMOS/rx.css
+ M interface/forms/CAMOS/rx_print.php
+ M interface/forms/CAMOS/save.php
+ M interface/forms/CAMOS/table.sql
+ M interface/forms/CAMOS/table_no_data.sql
+ M interface/forms/CAMOS/view.php
+ M interface/forms/CAMOS/vline.jpg
+ M interface/forms/CAMOS/xout.jpg
+ M interface/forms/ankleinjury/info.txt
+ M interface/forms/ankleinjury/new.php
+ M interface/forms/ankleinjury/report.php
+ M interface/forms/ankleinjury/save.php
+ M interface/forms/ankleinjury/table.sql
+ M interface/forms/ankleinjury/view.php
+ M interface/forms/misc_billing_options/info.txt
+ M interface/forms/misc_billing_options/report.php
+ M interface/forms/misc_billing_options/save.php
+ M interface/forms/misc_billing_options/table.sql
+ M interface/forms/misc_billing_options/view.php
+ M interface/forms/ros/C_FormROS.class.php
+ M interface/forms/ros/FormROS.class.php
+ M interface/forms/ros/info.txt
+ M interface/forms/ros/new.php
+ M interface/forms/ros/report.php
+ M interface/forms/ros/save.php
+ M interface/forms/ros/table.sql
+ M interface/forms/ros/templates/ros/general_new.html
+ M interface/forms/ros/view.php
+ M interface/main/calendar/modules/PostCalendar/common.api.php
+ M interface/pic/blue-down-arrow.gif
+ M interface/pic/blue-up-arrow.gif
+ M interface/reports/front_receipts_report.php
+ M library/classes/TreeMenu.php
+ M library/classes/smtp/login_sasl_client.php
+ M library/classes/smtp/sasl.php
+ M library/classes/smtp/smtp.php
+ M library/date_functions.php
+ M library/js/CategoryTreeMenu.js
+ M library/js/DocumentTreeMenu.js
+ M public/images/deleteBtn.png
+ M sites/default/documents/custom_menus/patient_menus/Custom.json
+ M tests/eventdispatcher/oe-modify-patient-menu-example/README.md
+ M tests/eventdispatcher/oe-modify-patient-menu-example/composer.json
+ M tests/eventdispatcher/oe-modify-patient-menu-example/openemr.bootstrap.php
+ M tests/eventdispatcher/oe-patient-create-update-hooks-example/README.md
+ M tests/eventdispatcher/oe-patient-create-update-hooks-example/composer.json
+ M tests/eventdispatcher/oe-patient-create-update-hooks-example/openemr.bootstrap.php
+?? .pass_user.txt.swp
+?? devsecops/
+?? docs/

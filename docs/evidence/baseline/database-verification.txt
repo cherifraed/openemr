@@ -1,0 +1,11 @@
+=== Database container status ===
+NAME            IMAGE                   COMMAND                  SERVICE   CREATED             STATUS                       PORTS
+meditrack-app   openemr/openemr:8.0.0   "./openemr.sh"           openemr   57 minutes ago      Up 53 minutes                0.0.0.0:8080->80/tcp, [::]:8080->80/tcp, 0.0.0.0:8443->443/tcp, [::]:8443->443/tcp
+meditrack-db    mariadb:11.8            "docker-entrypoint.s…"   mysql     About an hour ago   Up About an hour (healthy)   3306/tcp
+
+=== Database process ===
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+dnsmasq             21578               21546               4                   11:18               ?                   00:03:17            mariadbd
+
+=== Database version ===
+11.8.10-MariaDB-ubu2404

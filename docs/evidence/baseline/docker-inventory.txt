@@ -1,0 +1,10 @@
+=== Running containers ===
+NAMES           IMAGE                   STATUS                   PORTS
+meditrack-app   openemr/openemr:8.0.0   Up 9 minutes             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp, 0.0.0.0:8443->443/tcp, [::]:8443->443/tcp
+meditrack-db    mariadb:11.8            Up 9 minutes (healthy)   3306/tcp
+
+=== Docker images ===
+REPOSITORY        TAG       SIZE
+openemr/openemr   8.0.0     3.24GB
+mariadb           11.8      468MB
+hello-world       latest    25.9kB

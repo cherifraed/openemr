@@ -1,0 +1,310 @@
+[
+    {
+        "Id": "f0f2357f94245412dcb65666155bc6e70d0d8fd88d444581a4a135209235cd69",
+        "Created": "2026-12-19T12:50:16.222454252Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "mariadbd"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 35500,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-19T12:50:16.489333085Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-19T13:50:27.284801794+01:00",
+                        "End": "2026-12-19T13:50:27.668846325+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-19T13:50:37.67113303+01:00",
+                        "End": "2026-12-19T13:50:38.011879561+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-19T13:50:48.012942627+01:00",
+                        "End": "2026-12-19T13:50:48.366559821+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-19T13:50:58.368871501+01:00",
+                        "End": "2026-12-19T13:50:58.760410239+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-19T13:51:08.761743524+01:00",
+                        "End": "2026-12-19T13:51:09.207854881+01:00",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24",
+        "ResolvConfPath": "/var/lib/docker/containers/f0f2357f94245412dcb65666155bc6e70d0d8fd88d444581a4a135209235cd69/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/f0f2357f94245412dcb65666155bc6e70d0d8fd88d444581a4a135209235cd69/hostname",
+        "HostsPath": "/var/lib/docker/containers/f0f2357f94245412dcb65666155bc6e70d0d8fd88d444581a4a135209235cd69/hosts",
+        "LogPath": "/var/lib/docker/containers/f0f2357f94245412dcb65666155bc6e70d0d8fd88d444581a4a135209235cd69/f0f2357f94245412dcb65666155bc6e70d0d8fd88d444581a4a135209235cd69-json.log",
+        "Name": "/meditrack-db",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "docker_meditrack-db:/var/lib/mysql:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "docker_backend",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 1073741824,
+            "NanoCpus": 2000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 2147483648,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 128,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "docker_meditrack-db",
+                "Source": "/var/lib/docker/volumes/docker_meditrack-db/_data",
+                "Destination": "/var/lib/mysql",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "f0f2357f9424",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "3306/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "MYSQL_DATABASE=openemr",
+                "MYSQL_PASSWORD=ChangeThisAppPassword_2026!",
+                "MYSQL_ROOT_PASSWORD=ChangeThisRootPassword_2026!",
+                "MYSQL_USER=openemr",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "GOSU_VERSION=1.20",
+                "LANG=C.UTF-8",
+                "MARIADB_VERSION=1:11.8.10+maria~ubu2404"
+            ],
+            "Cmd": [
+                "mariadbd"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "healthcheck.sh",
+                    "--connect",
+                    "--innodb_initialized"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 5000000000,
+                "Retries": 10
+            },
+            "Image": "mariadb:11.8",
+            "Volumes": {
+                "/var/lib/mysql": {}
+            },
+            "WorkingDir": "",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "f9b23947accec9a7a6412a18c38b6e6239aa52703bd36e5c02250863663c7b6c",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:18a884978dccdcf201eafc7a38d0ca86fec6d37000abf68da951337e1abb4529",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "docker",
+                "com.docker.compose.project.config_files": "/home/raed/projects/MediTrack-workspace/8-0-0-Patch-2/devsecops/docker/docker-compose.yml",
+                "com.docker.compose.project.environment_file": "/home/raed/projects/MediTrack-workspace/8-0-0-Patch-2/devsecops/docker/.env",
+                "com.docker.compose.project.working_dir": "/home/raed/projects/MediTrack-workspace/8-0-0-Patch-2/devsecops/docker",
+                "com.docker.compose.replace": "meditrack-db",
+                "com.docker.compose.service": "mysql",
+                "com.docker.compose.version": "5.8.1",
+                "org.opencontainers.image.authors": "MariaDB Community",
+                "org.opencontainers.image.base.name": "docker.io/library/ubuntu:noble",
+                "org.opencontainers.image.description": "MariaDB Database for relational SQL",
+                "org.opencontainers.image.documentation": "https://hub.docker.com/_/mariadb/",
+                "org.opencontainers.image.licenses": "GPL-2.0",
+                "org.opencontainers.image.source": "https://github.com/MariaDB/mariadb-docker",
+                "org.opencontainers.image.title": "MariaDB Database",
+                "org.opencontainers.image.url": "https://github.com/MariaDB/mariadb-docker",
+                "org.opencontainers.image.vendor": "MariaDB Community",
+                "org.opencontainers.image.version": "11.8.10"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "b14fbbe5b5f0df3198650b261aecbd7c69b5ee990f55c65000dd8528360dd925",
+            "SandboxKey": "/var/run/docker/netns/b14fbbe5b5f0",
+            "Ports": {
+                "3306/tcp": null
+            },
+            "Networks": {
+                "docker_backend": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "meditrack-db",
+                        "mysql"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "641d7de1b0c19c7d048b6599efe8157a406c89f4b3e1d7c48fbe0c6ed331c4d8",
+                    "EndpointID": "f7dcc030fd6247561ddbfbbe1647d20c5431ba62d75762c11e223a8fede88447",
+                    "Gateway": "",
+                    "IPAddress": "172.19.0.2",
+                    "MacAddress": "f6:db:85:09:4e:ba",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "meditrack-db",
+                        "mysql",
+                        "f0f2357f9424"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:18a884978dccdcf201eafc7a38d0ca86fec6d37000abf68da951337e1abb4529",
+            "size": 2479,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+                "org.opencontainers.image.base.name": "ubuntu:noble",
+                "org.opencontainers.image.created": "2026-12-02T05:16:47Z",
+                "org.opencontainers.image.revision": "611d3f9542fb72c990ade3d07117053a021f6f34",
+                "org.opencontainers.image.source": "https://github.com/MariaDB/mariadb-docker.git#611d3f9542fb72c990ade3d07117053a021f6f34:11.8",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/mariadb",
+                "org.opencontainers.image.version": "11.8.10-noble"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]
