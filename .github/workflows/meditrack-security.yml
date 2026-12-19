@@ -1,0 +1,90 @@
+name: MediTrack Security Pipeline
+
+on:
+  push:
+    branches:
+      - feature/meditrack-devsecops
+  pull_request:
+    branches:
+      - feature/meditrack-devsecops
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: meditrack-security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    name: MediTrack Security Checks
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Prepare reports
+        run: mkdir -p "$RUNNER_TEMP/meditrack-reports"
+
+      - name: Gitleaks secret scan
+        run: |
+          docker run --rm \
+            -v "$PWD:/repo" \
+            -v "$RUNNER_TEMP/meditrack-reports:/reports" \
+            zricethezav/gitleaks:v8.30.0 \
+            detect --source=/repo \
+            --report-format=json \
+            --report-path=/reports/gitleaks.json \
+            --redact \
+            --exit-code=0
+
+      - name: Semgrep source scan
+        run: |
+          docker run --rm \
+            -v "$PWD:/src" \
+            -v "$RUNNER_TEMP/meditrack-reports:/reports" \
+            semgrep/semgrep:1.188.0 \
+            semgrep scan \
+            --config p/php \
+            --config p/security-audit \
+            --json \
+            --output /reports/semgrep.json \
+            /src
+
+      - name: Trivy filesystem scan
+        run: |
+          docker run --rm \
+            -v "$PWD:/src" \
+            -v "$RUNNER_TEMP/meditrack-reports:/reports" \
+            aquasec/trivy:0.77.0 \
+            fs --scanners vuln,misconfig \
+            --format json \
+            --output /reports/trivy.json \
+            /src
+
+      - name: Upload security reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: meditrack-security-reports
+          path: ${{ runner.temp }}/meditrack-reports/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: PHP syntax validation
+        run: |
+          git ls-files -z '*.inc' '*.php' |
+            xargs -0 -r -n1 php -l
+
+      - name: Composer validation
+        run: composer validate --strict --no-check-publish
