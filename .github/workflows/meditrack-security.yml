@@ -66,6 +66,29 @@ jobs:
             --output /reports/trivy.json \
             /src
 
+      - name: Pull deployed OpenEMR image
+        run: docker pull openemr/openemr:8.0.0
+
+      - name: Trivy container image scan
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "$RUNNER_TEMP/meditrack-reports:/reports" \
+            aquasec/trivy:0.77.0 \
+            image --format json \
+            --output /reports/trivy-image.json \
+            openemr/openemr:8.0.0
+
+      - name: Trivy IaC and deployment configuration scan
+        run: |
+          docker run --rm \
+            -v "$PWD:/src" \
+            -v "$RUNNER_TEMP/meditrack-reports:/reports" \
+            aquasec/trivy:0.77.0 \
+            config --format json \
+            --output /reports/trivy-config.json \
+            /src/devsecops/docker
+
       - name: Upload security reports
         if: always()
         uses: actions/upload-artifact@v6
