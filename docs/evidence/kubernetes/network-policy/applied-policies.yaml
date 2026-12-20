@@ -1,0 +1,126 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny","namespace":"meditrack"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-12-20T14:07:50Z"
+    generation: 1
+    name: default-deny
+    namespace: meditrack
+    resourceVersion: "5221"
+    uid: 809220d7-e008-4e65-8a66-18d2d750a4e7
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"mariadb-restricted","namespace":"meditrack"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"openemr"}}}],"ports":[{"port":3306,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"mariadb"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-20T14:07:51Z"
+    generation: 1
+    name: mariadb-restricted
+    namespace: meditrack
+    resourceVersion: "5224"
+    uid: 9fb0a26d-a636-4827-b787-e2d82197c7bd
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: openemr
+      ports:
+      - port: 3306
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: mariadb
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"openemr-restricted","namespace":"meditrack"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":3306,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"mariadb"}}}]}],"ingress":[{"from":[{"namespaceSelector":{}}],"ports":[{"port":80,"protocol":"TCP"},{"port":443,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"openemr"}},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-12-20T14:07:50Z"
+    generation: 1
+    name: openemr-restricted
+    namespace: meditrack
+    resourceVersion: "5223"
+    uid: c7d69c5c-c5ed-4ac5-95d5-d5627cf41431
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 3306
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: mariadb
+    ingress:
+    - from:
+      - namespaceSelector: {}
+      ports:
+      - port: 80
+        protocol: TCP
+      - port: 443
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: openemr
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"unauthorized-dns-only","namespace":"meditrack"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"podSelector":{"matchLabels":{"run":"unauthorized-client"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T14:12:38Z"
+    generation: 1
+    name: unauthorized-dns-only
+    namespace: meditrack
+    resourceVersion: "5784"
+    uid: abd042b1-0e66-4e0e-8b7a-7fe992201909
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    podSelector:
+      matchLabels:
+        run: unauthorized-client
+    policyTypes:
+    - Egress
+kind: List
+metadata:
+  resourceVersion: ""

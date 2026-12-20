@@ -1,0 +1,105 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny","namespace":"meditrack-realtest"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-12-20T15:48:37Z"
+    generation: 1
+    name: default-deny
+    namespace: meditrack-realtest
+    resourceVersion: "16881"
+    uid: 760dbab4-7c47-4c2e-b477-82c6c091a602
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"mariadb-allow-openemr","namespace":"meditrack-realtest"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"openemr"}}}],"ports":[{"port":3306,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"mariadb"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-20T15:50:24Z"
+    generation: 1
+    name: mariadb-allow-openemr
+    namespace: meditrack-realtest
+    resourceVersion: "17083"
+    uid: 2a09f5bd-b78b-4a39-8fcc-dfc5fab8ed72
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: openemr
+      ports:
+      - port: 3306
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: mariadb
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"openemr-allow-dns","namespace":"meditrack-realtest"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"podSelector":{"matchLabels":{"app":"openemr"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T15:49:50Z"
+    generation: 1
+    name: openemr-allow-dns
+    namespace: meditrack-realtest
+    resourceVersion: "17019"
+    uid: 3df6ebb8-2672-4b93-aad6-efab9b08d772
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    podSelector:
+      matchLabels:
+        app: openemr
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"openemr-allow-mariadb","namespace":"meditrack-realtest"},"spec":{"egress":[{"ports":[{"port":3306,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"mariadb"}}}]}],"podSelector":{"matchLabels":{"app":"openemr"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T15:50:23Z"
+    generation: 1
+    name: openemr-allow-mariadb
+    namespace: meditrack-realtest
+    resourceVersion: "17082"
+    uid: c12a6843-a0ae-4c52-a581-cbbdcba175e3
+  spec:
+    egress:
+    - ports:
+      - port: 3306
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: mariadb
+    podSelector:
+      matchLabels:
+        app: openemr
+    policyTypes:
+    - Egress
+kind: List
+metadata:
+  resourceVersion: ""

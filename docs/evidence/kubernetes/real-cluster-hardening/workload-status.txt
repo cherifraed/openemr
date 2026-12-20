@@ -1,0 +1,15 @@
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                             SELECTOR
+deployment.apps/mariadb   1/1     1            1           50m   mariadb      mariadb:11.8                       app=mariadb
+deployment.apps/openemr   1/1     1            1           47m   openemr      meditrack:8.0.0.2-frontend-built   app=openemr
+
+NAME                          READY   STATUS    RESTARTS   AGE   IP               NODE                                  NOMINATED NODE   READINESS GATES
+pod/mariadb-89684d8bb-jvm4g   1/1     Running   0          50m   192.168.208.18   meditrack-calico-test-control-plane   <none>           <none>
+pod/openemr-67d695476-jsfpw   1/1     Running   0          47m   192.168.208.21   meditrack-calico-test-control-plane   <none>           <none>
+
+NAME              TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/mariadb   ClusterIP   10.96.72.155   <none>        3306/TCP         50m   app=mariadb
+service/openemr   ClusterIP   10.96.13.49    <none>        80/TCP,443/TCP   47m   app=openemr
+
+NAME                                       STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/mariadb-data-test    Bound    pvc-4fa855be-3923-4bb5-a652-2571f707203b   2Gi        RWO            standard       <unset>                 56m   Filesystem
+persistentvolumeclaim/openemr-sites-test   Bound    pvc-ccb95c2b-3fb5-48fe-bd9a-8a804d4b7b78   2Gi        RWO            standard       <unset>                 56m   Filesystem

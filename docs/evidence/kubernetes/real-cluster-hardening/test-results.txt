@@ -1,0 +1,27 @@
+MediTrack Kubernetes hardening - real workload tests
+Date: 2026-12-20
+Cluster: meditrack-calico-test
+Namespace: meditrack-realtest
+
+PASS - Calico test-cluster node Ready.
+PASS - MariaDB deployment 1/1 available.
+PASS - OpenEMR deployment 1/1 available.
+PASS - MariaDB reports "mysqld is alive".
+PASS - OpenEMR resolves mariadb through cluster DNS.
+PASS - OpenEMR connects to MariaDB TCP/3306.
+PASS - Unauthorized test pod cannot connect to MariaDB TCP/3306.
+PASS - Unauthorized test pod cannot connect to OpenEMR TCP/80.
+PASS - Both application PVCs remain Bound.
+PASS - Local kubectl port-forward reaches the OpenEMR HTTP service.
+
+APPLICATION LIMITATION:
+The browser request reaches Apache/PHP, but OpenEMR is not fully initialized.
+The application reports that sites/default/sqlconf.php is missing.
+Application-level functionality is therefore NOT validated.
+
+SCOPE LIMITATIONS:
+- External egress blocking was not independently tested in this real workload test.
+- Port-forward is an administrative access path, not proof of ordinary
+  pod-to-OpenEMR ingress permission.
+- The unauthorized pod tests demonstrate denied connections to the two
+  ClusterIP services; they do not constitute exhaustive policy testing.

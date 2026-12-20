@@ -1,0 +1,133 @@
+apiVersion: operator.tigera.io/v1
+kind: Installation
+metadata:
+  creationTimestamp: "2026-12-20T13:40:39Z"
+  finalizers:
+  - operator.tigera.io/installation-controller
+  - tigera.io/operator-cleanup
+  - operator.tigera.io/goldmane-controller
+  - operator.tigera.io/apiserver-controller
+  - operator.tigera.io/whisker-controller
+  generation: 4
+  name: default
+  resourceVersion: "2456"
+  uid: 13e5c290-b001-4ece-a23c-90a1d0bb1046
+spec:
+  calicoLibHostPath: /var/lib/calico
+  calicoNetwork:
+    bgp: Enabled
+    hostPorts: Enabled
+    ipPools:
+    - allowedUses:
+      - Workload
+      - Tunnel
+      assignmentMode: Automatic
+      blockSize: 26
+      cidr: 192.168.0.0/16
+      disableBGPExport: false
+      disableNewAllocations: false
+      encapsulation: VXLANCrossSubnet
+      name: default-ipv4-ippool
+      natOutgoing: Enabled
+      nodeSelector: all()
+    linuxDataplane: Iptables
+    linuxPolicySetupTimeoutSeconds: 0
+    multiInterfaceMode: None
+    nodeAddressAutodetectionV4:
+      firstFound: true
+    windowsDataplane: Disabled
+  calicoRunHostPath: /var/run/calico
+  cni:
+    binDir: /opt/cni/bin
+    confDir: /etc/cni/net.d
+    installMode: All
+    ipam:
+      type: Calico
+    specVersion: Auto
+    type: Calico
+  controlPlaneReplicas: 2
+  flexVolumePath: /usr/libexec/kubernetes/kubelet-plugins/volume/exec/
+  kubeletVolumePluginPath: /var/lib/kubelet
+  kubernetesProvider: Kind
+  logging:
+    cni:
+      logFileMaxAgeDays: 30
+      logFileMaxCount: 10
+      logFileMaxSize: 100Mi
+      logSeverity: Info
+  nodeUpdateStrategy:
+    rollingUpdate:
+      maxUnavailable: 1
+    type: RollingUpdate
+  variant: Calico
+status:
+  calicoVersion: v3.33.1
+  computed:
+    calicoLibHostPath: /var/lib/calico
+    calicoNetwork:
+      bgp: Enabled
+      hostPorts: Enabled
+      ipPools:
+      - allowedUses:
+        - Workload
+        - Tunnel
+        assignmentMode: Automatic
+        blockSize: 26
+        cidr: 192.168.0.0/16
+        disableBGPExport: false
+        disableNewAllocations: false
+        encapsulation: VXLANCrossSubnet
+        name: default-ipv4-ippool
+        natOutgoing: Enabled
+        nodeSelector: all()
+      linuxDataplane: Iptables
+      linuxPolicySetupTimeoutSeconds: 0
+      multiInterfaceMode: None
+      nodeAddressAutodetectionV4:
+        firstFound: true
+      windowsDataplane: Disabled
+    calicoRunHostPath: /var/run/calico
+    cni:
+      binDir: /opt/cni/bin
+      confDir: /etc/cni/net.d
+      installMode: All
+      ipam:
+        type: Calico
+      specVersion: Auto
+      type: Calico
+    controlPlaneReplicas: 2
+    flexVolumePath: /usr/libexec/kubernetes/kubelet-plugins/volume/exec/
+    kubeletVolumePluginPath: /var/lib/kubelet
+    kubernetesProvider: Kind
+    logging:
+      cni:
+        logFileMaxAgeDays: 30
+        logFileMaxCount: 10
+        logFileMaxSize: 100Mi
+        logSeverity: Info
+    nodeUpdateStrategy:
+      rollingUpdate:
+        maxUnavailable: 1
+      type: RollingUpdate
+    variant: Calico
+  conditions:
+  - lastTransitionTime: "2026-12-20T13:44:37Z"
+    message: All objects available
+    observedGeneration: 4
+    reason: AllObjectsAvailable
+    status: "False"
+    type: Degraded
+  - lastTransitionTime: "2026-12-20T13:44:37Z"
+    message: All objects available
+    observedGeneration: 4
+    reason: AllObjectsAvailable
+    status: "True"
+    type: Ready
+  - lastTransitionTime: "2026-12-20T13:44:37Z"
+    message: All objects available
+    observedGeneration: 4
+    reason: AllObjectsAvailable
+    status: "False"
+    type: Progressing
+  mtu: 1450
+  variant: Calico
