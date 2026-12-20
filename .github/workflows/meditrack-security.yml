@@ -115,3 +115,97 @@ jobs:
 
       - name: Composer validation
         run: composer validate --strict --no-check-publish
+
+  dependency-audit:
+    name: Dependency Vulnerability Audit
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+
+      - name: Composer dependency audit
+        run: |
+          mkdir -p docs/evidence/dependencies
+
+          docker run --rm \
+            -v "$PWD:/app" \
+            -w /app \
+            --entrypoint sh composer:2 -lc '
+              git config --global --add safe.directory /app
+              composer audit --locked --no-interaction --format=json \
+                > docs/evidence/dependencies/composer-audit.json
+              rc=$?
+              echo "Composer audit exit code: $rc"
+              if [ "$rc" -gt 1 ]; then
+                exit "$rc"
+              fi
+            '
+
+          python3 - <<'PY'
+          import json
+          import sys
+
+          path = "docs/evidence/dependencies/composer-audit.json"
+
+          try:
+              with open(path, encoding="utf-8") as f:
+                  data = json.load(f)
+          except Exception as exc:
+              print(f"Invalid Composer audit report: {exc}")
+              sys.exit(1)
+
+          advisories = data.get("advisories") or {}
+          critical = []
+
+          for package, entries in advisories.items():
+              for advisory in entries or []:
+                  if (advisory.get("severity") or "").lower() == "critical":
+                      critical.append((package, advisory))
+
+          print(f"Packages with advisories: {len(advisories)}")
+          print(f"Critical advisories: {len(critical)}")
+
+          for package, advisory in critical:
+              print(f"CRITICAL: {package}: {advisory.get('title', 'Untitled')}")
+
+          if critical:
+              sys.exit(1)
+
+          print("Composer critical-advisory gate passed.")
+          PY
+
+      - name: Root npm dependency audit
+        run: |
+          docker run --rm \
+            -v "$PWD:/app" \
+            -w /app \
+            --entrypoint npm node:22 \
+            audit --audit-level=high
+
+      - name: CCD service npm dependency audit
+        run: |
+          docker run --rm \
+            -v "$PWD:/app" \
+            -w /app/ccdaservice \
+            --entrypoint npm node:22 \
+            audit --audit-level=high
+
+  iac-security:
+    name: Infrastructure as Code Security
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+
+      - name: Scan Kubernetes and Docker configurations
+        run: |
+          docker run --rm \
+            -v "$PWD:/src" \
+            aquasec/trivy:0.77.0 \
+            config \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --format table \
+            /src/devsecops
