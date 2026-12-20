@@ -1,13 +1,16 @@
 # MediTrack – Gitleaks Secret Scanning Assessment
 
-## 1. Objective
+## 1. Objective and scope
 
-Identify potential credentials and sensitive authentication material
-in the MediTrack source repository and document the secret-scanning baseline.
+Gitleaks was used to establish a repository secret-detection baseline
+and to provide a CI gate against newly introduced detections.
+
+The baseline contains historical scanner findings. A detection is
+not, by itself, proof that a live credential was exposed.
 
 ## 2. Baseline results
 
-The initial Gitleaks scan reported 298 findings.
+The initial scan reported 298 findings.
 
 | Detection rule | Findings |
 |---|---:|
@@ -18,46 +21,66 @@ The initial Gitleaks scan reported 298 findings.
 | GitHub PAT | 4 |
 | **Total** | **298** |
 
-These are scanner detections, not individually confirmed credential exposures.
+## 3. Triage
 
-## 3. Initial triage observations
+The following classification is based on the detected file locations
+and rule types. It is a preliminary triage, not a claim that every
+finding has been individually validated.
 
-- Most JWT findings originate from
-  `tests/Tests/data/single_patient_api_test_run.json`.
-- Documentation and JavaScript source maps also contain detections.
-- Development Docker Compose files contain authentication-related findings.
-- Private-key findings require distinguishing test fixtures from production keys.
-- GitHub PAT detections require verification that no valid personal access
-  tokens are present.
+| Finding group | Count | Preliminary assessment |
+|---|---:|---|
+| JWT in `tests/Tests/data/single_patient_api_test_run.json` | 219 | Test-data concentration; inspect provenance and ensure tokens are synthetic or expired. |
+| JWT in `tests/Tests/Api/ApiTestClient.php` | 1 | Test client; verify that the value is not a live token. |
+| API keys and authentication examples in documentation | Majority of documentation detections | Likely examples/placeholders; review for real credentials before allowlisting. |
+| Generic API key detections in JavaScript source maps | 7 | Bundled source-map detections; inspect context and provenance. |
+| Generic API key detections in development Compose files | 4 | Development configuration; verify values are placeholders or non-live test credentials. |
+| GitHub PAT detections in development Compose files | 4 | Requires explicit credential-validity review. Revoke immediately if any value is valid. |
+| Private-key detections in Docker test certificate directories | 18 | Test certificate/key fixtures; verify they are not used as production credentials. |
+| Private-key detections in dummy-key files | 2 | Dummy Nginx key fixtures; verify their use is limited to test/development. |
+| Private-key detection in OpenEMR authentication test fixture | 1 | Known test fixture; currently covered by a narrowly scoped Gitleaks allowlist. |
 
-No secret values are reproduced in this report.
+## 4. Interpretation and remaining work
 
-## 4. Existing controls
-
-- `.env` files are excluded through `.gitignore`.
-- The local deployment environment file is restricted using owner-only
-  permissions.
-- A Gitleaks configuration allowlists one known OpenEMR authentication
-  test fixture:
-  `tests/Tests/data/Unit/Common/Auth/Grant/openemr-rsa384-private.key`.
-- Secret-management and rotation procedures are documented in
-  `secret-management.md`.
-
-## 5. Limitations and remediation
+- The 219 JWT findings are concentrated in a single test-data file.
+- Documentation and bundled source maps account for several
+  authentication-related detections.
+- Development Compose files contain generic-key and GitHub PAT
+  detections that must not be assumed harmless without validation.
+- Tracked private-key files are concentrated in test certificate
+  directories and dummy/test fixtures.
+- No secret values are reproduced in this report.
 
 The baseline findings have not all been individually validated.
-The allowlist is intentionally limited to a known test fixture.
+In particular, the four GitHub PAT detections remain a priority
+for validity review. Any confirmed live credential must be revoked
+or rotated; deleting the detected text is not sufficient.
 
-Future remediation should:
-1. Validate findings without exposing their values.
-2. Revoke any confirmed real credential.
-3. Replace hardcoded development credentials with environment-based
-   configuration where practical.
-4. Keep test fixtures clearly identified.
-5. Rescan the repository and preserve the updated results.
+## 5. Existing controls
 
-## 6. Conclusion
+- Local `.env` files are excluded through Git ignore rules.
+- The inspected local deployment `.env` has owner-only permissions.
+- The known OpenEMR authentication test fixture has a narrowly
+  scoped Gitleaks allowlist entry.
+- The CI workflow runs Gitleaks against repository history, uses
+  a baseline, redacts report output, and fails on new detections.
+- The baseline itself remains a triage backlog; it is not proof
+  that the repository history is free of secrets.
 
-Gitleaks provides an initial detection baseline and supports ongoing
-secret-scanning in the CI pipeline. The 298 findings remain a triage
-backlog; they must not be interpreted as 298 confirmed compromised secrets.
+## 6. CI gate behavior and limitations
+
+The baseline allows existing detections to be tracked without
+failing every run. New detections outside the baseline are intended
+to fail the security workflow.
+
+A successful baseline comparison therefore means no new findings
+were detected relative to the configured baseline. It does not
+mean that all historical findings are false positives or that
+all credentials have been validated.
+
+## 7. Conclusion
+
+Gitleaks is integrated into the MediTrack security workflow and
+provides a control against introducing additional detected secrets.
+The 298 baseline findings remain documented triage items, with
+GitHub PAT detections and any potentially live credentials requiring
+validation and rotation where applicable.
