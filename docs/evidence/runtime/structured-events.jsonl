@@ -1,0 +1,1 @@
+{"timestamp": "Sun Dec 20 21:12:32.908860 2026", "event_type": "APACHE_DIRECTORY_LISTING_DENIED", "rule_id": "APACHE-DIRECTORY-LISTING-DENIED", "correlation_id": "runtime-b4d26d5985ea9880", "source_network": "172.20.0.0/24", "resource": "/interface/", "severity": "informational", "outcome": "denied", "sensitive_data_included": false}

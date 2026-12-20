@@ -1,0 +1,12 @@
+{
+  "collection_type": "offline_log_analysis",
+  "events_total": 1,
+  "events_by_type": {
+    "APACHE_DIRECTORY_LISTING_DENIED": 1
+  },
+  "events_by_severity": {
+    "informational": 1
+  },
+  "unique_correlation_ids": 1,
+  "sensitive_data_logged": false
+}

@@ -40,3 +40,14 @@ automated alerting service.
 The test demonstrates a preventive Apache control and
 post-collection log detection. It does not demonstrate a
 successful attack, exploitation, or automated incident response.
+  docs/evidence/runtime/controlled-test.log \
+  docs/evidence/runtime
+
+Outputs:
+- `structured-events.jsonl`
+- `security-metrics.json`
+
+The normalizer emits structured records with a collection-time
+correlation ID and masked source network. It excludes the raw log line.
+These are offline sample metrics, not continuous application telemetry.
+The application does not currently emit end-to-end correlation IDs.
