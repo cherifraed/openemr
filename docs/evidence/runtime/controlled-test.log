@@ -1,0 +1,1 @@
+2026-12-20T21:12:32.997797432Z [Sun Dec 20 21:12:32.908860 2026] [autoindex:error] [pid 63:tid 63] [client 172.20.0.1:55400] AH01276: Cannot serve directory /var/www/localhost/htdocs/openemr/interface/: No matching DirectoryIndex (index.html,index.php,index.html) found, and server-generated directory index forbidden by Options directive
