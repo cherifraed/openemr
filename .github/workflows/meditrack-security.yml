@@ -36,9 +36,10 @@ jobs:
             zricethezav/gitleaks:v8.30.0 \
             detect --source=/repo \
             --config=/repo/.gitleaks.toml \
+            --baseline-path=/repo/docs/evidence/baseline/gitleaks.json \
             --report-format=json \
             --report-path=/reports/gitleaks.json \
-            --redact --exit-code=0
+            --redact=100 --exit-code=1
 
       - name: Sanitize Gitleaks report
         if: always()
