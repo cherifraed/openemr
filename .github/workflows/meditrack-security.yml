@@ -2,9 +2,9 @@ name: MediTrack Security Pipeline
 
 on:
   push:
-    branches: [feature/meditrack-devsecops]
+    branches: [feature/meditrack-devsecops, feature/meditrack-kubernetes]
   pull_request:
-    branches: [feature/meditrack-devsecops]
+    branches: [feature/meditrack-devsecops, feature/meditrack-kubernetes]
   workflow_dispatch:
 
 permissions:
@@ -68,6 +68,9 @@ jobs:
             -v "$RUNNER_TEMP/meditrack-reports:/reports" \
             aquasec/trivy:0.77.0 \
             fs --scanners vuln,misconfig \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --exit-code 1 \
             --format json \
             --output /reports/trivy.json /src
 
@@ -78,7 +81,10 @@ jobs:
             -v /var/run/docker.sock:/var/run/docker.sock \
             -v "$RUNNER_TEMP/meditrack-reports:/reports" \
             aquasec/trivy:0.77.0 \
-            image --format json \
+            image --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --exit-code 1 \
+            --format json \
             --output /reports/trivy-image.json \
             openemr/openemr:8.0.0
 
