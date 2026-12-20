@@ -1,0 +1,24 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: meditrack-pod-security
+spec:
+  validationActions:
+    - Deny
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: meditrack-kyverno-test
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  validations:
+    - expression: >-
+        object.spec.?securityContext.?runAsNonRoot.orValue(false) &&
+        object.spec.containers.all(c,
+          !c.?securityContext.?privileged.orValue(false) &&
+          !c.?securityContext.?allowPrivilegeEscalation.orValue(true)
+        )
+      message: "Pods must run as non-root, without privileged mode or privilege escalation."
