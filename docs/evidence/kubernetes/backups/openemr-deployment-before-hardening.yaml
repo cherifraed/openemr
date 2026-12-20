@@ -1,0 +1,119 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openemr
+  namespace: meditrack
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: openemr
+  template:
+    metadata:
+      labels:
+        app: openemr
+    spec:
+      initContainers:
+        - name: initialize-sites
+          image: meditrack:8.0.0.2-authz-fixed
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              if [ ! -f /sites/default/config.php ]; then
+                cp -a /var/www/html/sites/. /sites/
+              fi
+          securityContext:
+            runAsUser: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+              add:
+                - DAC_OVERRIDE
+                - CHOWN
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: sites-storage
+              mountPath: /sites
+      containers:
+        - name: openemr
+          image: meditrack:8.0.0.2-authz-fixed
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+            - name: https
+              containerPort: 443
+          env:
+            - name: MYSQL_HOST
+              value: mariadb
+            - name: MYSQL_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: meditrack-config
+                  key: MYSQL_DATABASE
+            - name: MYSQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: meditrack-config
+                  key: MYSQL_USER
+            - name: MYSQL_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: meditrack-config
+                  key: MYSQL_PASS
+            - name: MYSQL_ROOT_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: meditrack-config
+                  key: MYSQL_ROOT_PASS
+            - name: OE_USER
+              valueFrom:
+                secretKeyRef:
+                  name: meditrack-config
+                  key: OE_USER
+            - name: OE_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: meditrack-config
+                  key: OE_PASS
+            - name: MANUAL_SETUP
+              value: "yes"
+          volumeMounts:
+            - name: sites-storage
+              mountPath: /var/www/html/sites
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+      volumes:
+        - name: sites-storage
+          persistentVolumeClaim:
+            claimName: openemr-sites
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: openemr
+  namespace: meditrack
+spec:
+  type: ClusterIP
+  selector:
+    app: openemr
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+    - name: https
+      port: 443
+      targetPort: 443

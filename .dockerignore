@@ -1,0 +1,14 @@
+.git
+.github
+.env
+**/.env
+**/.env.*
+!.env.example
+devsecops/docker/
+docs/evidence/
+*.swp
+*.log
+sites/default/sqlconf.php
+
+# Node build dependencies
+**/node_modules/
