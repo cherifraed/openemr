@@ -18,7 +18,6 @@ jobs:
   security:
     name: MediTrack Security Checks
     runs-on: ubuntu-24.04
-
     steps:
       - name: Checkout source
         uses: actions/checkout@v6
@@ -60,6 +59,39 @@ jobs:
             --config p/php \
             --config p/security-audit \
             --json --output /reports/semgrep.json \
+            /src
+
+      - name: Semgrep new ERROR findings gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            BASELINE="$PR_BASE_SHA"
+          elif [ "$EVENT_NAME" = "push" ]; then
+            BASELINE="$PUSH_BEFORE_SHA"
+          else
+            BASELINE="$(git rev-parse HEAD^)"
+          fi
+
+          if ! git cat-file -e "${BASELINE}^{commit}" 2>/dev/null; then
+            echo "::error::Semgrep baseline commit is unavailable: $BASELINE"
+            exit 1
+          fi
+
+          docker run --rm \
+            -e GIT_CONFIG_COUNT=1 \
+            -e GIT_CONFIG_KEY_0=safe.directory \
+            -e GIT_CONFIG_VALUE_0=/src \
+            -v "$PWD:/src" \
+            semgrep/semgrep:1.188.0 \
+            semgrep scan \
+            --config p/php \
+            --config p/security-audit \
+            --severity ERROR \
+            --baseline-commit "$BASELINE" \
+            --error \
             /src
 
       - name: Trivy filesystem scan

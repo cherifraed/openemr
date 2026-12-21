@@ -12,3 +12,4 @@ sites/default/sqlconf.php
 
 # Node build dependencies
 **/node_modules/
+*.bak
