@@ -71,6 +71,11 @@ jobs:
             BASELINE="$PR_BASE_SHA"
           elif [ "$EVENT_NAME" = "push" ]; then
             BASELINE="$PUSH_BEFORE_SHA"
+            if ! git cat-file -e "${BASELINE}^{commit}" 2>/dev/null; then
+              echo "::warning::Push baseline is unavailable: $BASELINE"
+              BASELINE="$(git rev-parse HEAD^)"
+              echo "::notice::Using the previous commit as the Semgrep baseline: $BASELINE"
+            fi
           else
             BASELINE="$(git rev-parse HEAD^)"
           fi
