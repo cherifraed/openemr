@@ -113,6 +113,7 @@ jobs:
             --output /reports/trivy.json /src
 
       - name: Trivy image scan
+        if: always()
         run: |
           docker pull openemr/openemr:8.0.0
           docker run --rm \
@@ -127,6 +128,7 @@ jobs:
             openemr/openemr:8.0.0
 
       - name: Validate deployment configuration
+        if: always()
         run: |
           docker compose \
             -f devsecops/docker/docker-compose.yml config --quiet
